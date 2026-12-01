@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación de impacto ambiental – Matriz de Leopold</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#783b59;--blue:#c05283;--teal:#d77da4;--bg:#fff5f9;--line:#f0d5e1;--ink:#493541;--pink:#e99abb;--pink-dark:#a84470;--soft:#fde8f1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#ffe5ef 0,transparent 30%),var(--bg);color:var(--ink);font:15px/1.55 'Nunito','Trebuchet MS',sans-serif}
+header{background:linear-gradient(125deg,#8e4267,#c45e8d 58%,#e69abb);color:white;padding:30px max(22px,calc((100% - 1200px)/2));position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:260px;height:260px;border:35px solid #ffffff20;border-radius:50%;right:8%;top:-145px}
+header h1{margin:0 0 7px;font-size:29px;font-weight:900;letter-spacing:.2px}header p{margin:0;color:#fff0f6;font-weight:600}
+nav{position:sticky;top:0;z-index:10;background:#fffafcdd;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px max(18px,calc((100% - 1200px)/2));display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--pink-dark);text-decoration:none;font-size:13px;font-weight:800;padding:7px 12px;border-radius:20px;background:#fff0f6}
+nav a:hover{background:#f7d4e3}
+main{max-width:1200px;margin:22px auto;padding:0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:17px;box-shadow:0 7px 22px #a94e7410}
+h2{font-size:19px;color:var(--navy);margin:0 0 12px;font-weight:900}h3{font-size:16px;color:var(--navy);margin:0 0 10px;font-weight:800}
+.note{background:#fff8e7;border-left:4px solid #e4a72b;padding:12px 14px;border-radius:6px;margin:12px 0}
+.small{color:#607184;font-size:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button{border:0;border-radius:24px;padding:11px 18px;background:linear-gradient(120deg,#bd4f80,#e18caf);color:white;font:800 14px 'Nunito',sans-serif;cursor:pointer;box-shadow:0 4px 12px #c0528330;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px);box-shadow:0 7px 16px #c0528340}
+button.secondary{background:#fff0f6;color:#98456c;box-shadow:none;border:1px solid #f1cbdc}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px;text-align:center}
+th{background:#fbe5ef;color:#783b59;position:sticky;top:0}
+td.factor{text-align:left;font-weight:700;min-width:165px}
+td.group{text-align:left;color:#456078;font-weight:700;min-width:120px}
+input[type=number]{width:58px;padding:7px;border:1px solid #e8bfd0;border-radius:9px;text-align:center;background:#fffafd;color:#63394e;font:700 13px 'Nunito',sans-serif;outline:none}
+input[type=number]:focus{border-color:#c05283;box-shadow:0 0 0 3px #f8d9e6}
+.cell{display:flex;justify-content:center;align-items:center;gap:5px;min-width:140px}
+.cell span{color:#77889a;font-size:11px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:linear-gradient(145deg,#fff8fb,#fdeaf2);border:1px solid var(--line);border-radius:14px;padding:15px}
+.kpi .label{font-size:12px;color:#607184}.kpi .value{font-size:25px;font-weight:700;color:var(--navy);margin:3px 0}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.result{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fffafd}
+.result .big{font-size:22px;font-weight:700;color:var(--blue)}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#e8f1f7;color:#174d6d;font-size:12px;font-weight:700}
+.negative{color:#b33b36!important}.positive{color:#16805e!important}
+footer{max-width:1200px;margin:0 auto;padding:0 18px 28px;color:#68798a;font-size:12px}
+@media(max-width:600px){header h1{font-size:23px}.card{padding:14px}nav{gap:5px}nav a{font-size:12px;padding:6px 9px}}
+.card{transition:box-shadow .2s,transform .2s}.card:hover{box-shadow:0 10px 28px #a94e7418}
+.pill{background:#fce4ee;color:#934469}
+</style>
+</head>
+<body>
+<header>
+<h1>🌸 Matriz de Leopold</h1>
+<p>Evaluación de impactos ambientales · Transformación del subsuelo</p>
+</header>
+<nav>
+<a href="#datos">Inicio</a><a href="#matriz">Matriz editable</a><a href="#global">Resultados globales</a><a href="#componentes">Por componente</a><a href="#rangos">Rangos e interpretación</a>
+</nav>
+<main>
+<section class="card">
+<h2>1. Datos del proyecto</h2>
+<p><b>Acciones del proyecto:</b> instalación de conducciones de agua, movimiento de tierras y consumo de agua.</p>
+<p><b>Componentes y factores:</b> aire, tierra, agua, biótico y socioeconómico, según la matriz del parcial.</p>
+<div class="note"><b>Cómo ingresar los datos:</b> en cada casilla escribe la magnitud (de −10 a +10) y la importancia (de 1 a 10). Las casillas vacías representan que no se identificó interacción. Los valores iniciales reproducen los datos legibles de la fotografía; puedes modificarlos.</div>
+<div class="actions">
+<button onclick="calcular()">Calcular matriz</button>
+<button class="secondary" onclick="restaurar()">Restaurar datos de la fotografía</button>
+<button class="secondary" onclick="window.print()">Imprimir resultados</button>
+</div>
+<div class="small">Convención: magnitud positiva = impacto beneficioso; magnitud negativa = impacto adverso. Importancia expresa la relevancia del impacto. Los resultados se actualizan automáticamente al editar una casilla.</div>
+</section>
+
+<section class="card">
+<h2>2. Matriz de identificación y valoración</h2>
+<div class="table-wrap"><table id="matrix">
+<thead><tr><th>Componente</th><th>Factor ambiental</th><th>Instalación de conducciones de agua<br><small>(M / I)</small></th><th>Movimiento de tierras<br><small>(M / I)</small></th><th>Consumo de agua<br><small>(M / I)</small></th><th>Σ magnitud</th><th>Σ importancia</th><th>Σ (M × I)</th></tr></thead>
+<tbody></tbody></table></div>
+</section>
+
+<section class="card">
+<h2>3. Resultados globales</h2>
+<div class="kpis" id="globalKpis"></div>
+<div class="result-grid" id="globalResults" style="margin-top:14px"></div>
+</section>
+
+<section class="card">
+<h2>4. Resultados por componente ambiental</h2>
+<div class="table-wrap"><table id="groups">
+<thead><tr><th>Componente</th><th>Magnitud acumulada</th><th>Importancia acumulada</th><th>Impacto ponderado Σ(M × I)</th><th>Magnitud ponderada (ΣMI / ΣI)</th><th>Calificación</th><th>Interpretación</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="card">
+<h2>5. Rango global y rango ponderado</h2>
+<div class="result-grid">
+<div class="result">
+<h3>Rango global</h3>
+<p>Se suman los productos de todas las interacciones: <b>Σ (magnitud × importancia)</b>. Para comparar el resultado con un rango porcentual, se divide entre la máxima valoración posible: <b>Σ importancia × 10</b>.</p>
+<div id="globalRange"></div>
+</div>
+<div class="result">
+<h3>Rango ponderado</h3>
+<p>Se obtiene el promedio de magnitud ponderado por la importancia: <b>Σ (magnitud × importancia) / Σ importancia</b>. Su escala se mantiene entre −10 y +10.</p>
+<div id="weightedRange"></div>
+</div>
+</div>
+<div class="note"><b>Escala de interpretación aplicada en este modelo (porcentaje de intensidad):</b><br>
+0–20%: muy bajo · &gt;20–40%: bajo · &gt;40–60%: moderado · &gt;60–80%: alto · &gt;80–100%: muy alto. El signo indica si el efecto es adverso (−) o beneficioso (+). Si el resultado es cero, se interpreta como impacto neto equilibrado. Esta escala es un criterio operativo para la interfaz; no se presenta como una escala legal universal.</div>
+</section>
+
+<section class="card">
+<h2>6. Criterios y fórmulas utilizadas</h2>
+<ul>
+<li><b>Magnitud (M):</b> valor entre −10 y +10 asignado a la intensidad y dirección del cambio ambiental.</li>
+<li><b>Importancia (I):</b> valor entre 1 y 10 asignado a la relevancia del factor afectado.</li>
+<li><b>Impacto ponderado por interacción:</b> M × I.</li>
+<li><b>Rango global:</b> Σ(M × I) y porcentaje global = [Σ(M × I) / (10 × ΣI)] × 100.</li>
+<li><b>Rango ponderado:</b> Σ(M × I) / ΣI; su porcentaje de intensidad = [valor absoluto / 10] × 100.</li>
+</ul>
+<p class="small">Importante: la fotografía contiene anotaciones manuscritas de resultados que no coinciden de manera consistente con los valores individuales de algunas casillas. Por ello, esta interfaz recalcula los resultados desde los pares M/I visibles y no copia los totales manuscritos. Revisa o corrige cualquier dato poco legible antes de entregar el trabajo.</p>
+</section>
+</main>
+<footer>Modelo académico editable de apoyo para el desarrollo del Caso 1. Los resultados dependen de los valores ingresados.</footer>
+
+<script>
+const factors = [
+["Aire","Nivel de ruidos",[[4,6],[-2,4],null]],
+["Aire","Nivel de polvo",[[2,5],[-2,5],[-3,4]]],
+["Tierra","Permeabilidad",[null,[-5,7],null]],
+["Tierra","Erosión",[null,[-6,6],null]],
+["Agua","Recursos hídricos",[null,null,[-3,4]]],
+["Biótico","Insectos",[null,[3,2],[4,1]]],
+["Biótico","Animales terrestres",[null,null,null]],
+["Biótico","Aves",[null,[-2,5],[4,2]]],
+["Socioeconómico","Salud",[null,[8,5],[6,6]]],
+["Socioeconómico","Seguridad",[null,[-6,7],null]],
+["Socioeconómico","Nivel de vida",[null,[2,8],[2,7]]],
+["Socioeconómico","Servicios",[[1,4],null,[-2,5]]],
+["Socioeconómico","Recreación",[null,[2,3],[-6,7]]]
+];
+const original = JSON.parse(JSON.stringify(factors));
+const tbody = document.querySelector("#matrix tbody");
+function render(){
+ tbody.innerHTML="";
+ factors.forEach((r,i)=>{
+  const tr=document.createElement("tr");
+  if(i===0 || factors[i-1][0]!==r[0]){
+   let count=factors.filter(x=>x[0]===r[0]).length;
+   const td=document.createElement("td");td.className="group";td.rowSpan=count;td.textContent=r[0];tr.appendChild(td);
+  }
+  const name=document.createElement("td");name.className="factor";name.textContent=r[1];tr.appendChild(name);
+  r[2].forEach((pair,j)=>{
+   const td=document.createElement("td");
+   td.innerHTML=`<div class="cell"><input aria-label="Magnitud" type="number" min="-10" max="10" step="1" placeholder="M" data-r="${i}" data-c="${j}" data-k="0" value="${pair?pair[0]:""}"><span>/</span><input aria-label="Importancia" type="number" min="1" max="10" step="1" placeholder="I" data-r="${i}" data-c="${j}" data-k="1" value="${pair?pair[1]:""}"></div>`;
+   tr.appendChild(td);
+  });
+  for(let k=0;k<3;k++){const td=document.createElement("td");td.id=`row${i}_${k}`;td.textContent="—";tr.appendChild(td)}
+  tbody.appendChild(tr);
+ });
+ document.querySelectorAll("#matrix input").forEach(el=>el.addEventListener("change",()=>{
+  const r=+el.dataset.r,c=+el.dataset.c,k=+el.dataset.k;
+  const peers=[...document.querySelectorAll(`#matrix input[data-r="${r}"][data-c="${c}"]`)];
+  const vals=peers.map(x=>x.value.trim());
+  if(vals.every(v=>v==="")) factors[r][2][c]=null;
+  else factors[r][2][c]=[vals[0]===""?0:+vals[0],vals[1]===""?1:+vals[1]];
+  calcular();
+ }));
+}
+function restaurar(){for(let i=0;i<factors.length;i++)factors[i][2]=JSON.parse(JSON.stringify(original[i][2]));render();calcular()}
+function tone(n){return n<0?"negative":n>0?"positive":""}
+function rating(p){const a=Math.abs(p);if(a===0)return "Neto equilibrado";if(a<=20)return "Muy bajo";if(a<=40)return "Bajo";if(a<=60)return "Moderado";if(a<=80)return "Alto";return "Muy alto"}
+function interp(p){if(Math.abs(p)<0.0001)return "Impacto neto equilibrado";return (p<0?"Impacto adverso ":"Impacto beneficioso ")+rating(p).toLowerCase()}
+function pct(n){return `${n.toFixed(1)}%`}
+async function calcular(){
+ const data=factors.map((r,i)=>({component:r[0],factor:r[1],cells:r[2]}));
+ const response=await fetch("/calcular",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+ const d=await response.json();
+ d.rows.forEach((r,i)=>{
+  document.getElementById(`row${i}_0`).textContent=r.magnitude;
+  document.getElementById(`row${i}_1`).textContent=r.importance;
+  const v=document.getElementById(`row${i}_2`);v.textContent=r.weighted;v.className=tone(r.weighted);
+ });
+ document.getElementById("globalKpis").innerHTML=`
+ <div class="kpi"><div class="label">Interacciones valoradas</div><div class="value">${d.interactions}</div></div>
+ <div class="kpi"><div class="label">Importancia total (ΣI)</div><div class="value">${d.total_importance}</div></div>
+ <div class="kpi"><div class="label">Impacto ponderado global (ΣMI)</div><div class="value ${tone(d.global_score)}">${d.global_score}</div></div>
+ <div class="kpi"><div class="label">Porcentaje global</div><div class="value ${tone(d.global_percent)}">${pct(d.global_percent)}</div></div>`;
+ document.getElementById("globalResults").innerHTML=`
+ <div class="result"><h3>Calificación global</h3><div class="big ${tone(d.global_percent)}">${rating(d.global_percent)}</div><p>${interp(d.global_percent)}</p></div>
+ <div class="result"><h3>Resultado ponderado</h3><div class="big ${tone(d.weighted_mean)}">${d.weighted_mean.toFixed(2)} / 10</div><p>${interp(d.weighted_percent)} (${pct(d.weighted_percent)} de intensidad)</p></div>`;
+ document.getElementById("groups").querySelector("tbody").innerHTML=d.groups.map(g=>`<tr><td class="factor">${g.name}</td><td>${g.magnitude}</td><td>${g.importance}</td><td class="${tone(g.weighted)}">${g.weighted}</td><td>${g.mean.toFixed(2)}</td><td><span class="pill">${rating(g.percent)}</span></td><td>${interp(g.percent)}</td></tr>`).join("");
+ document.getElementById("globalRange").innerHTML=`<p><b>Valor de importancia:</b> ${d.total_importance}</p><p><b>Calificación:</b> <span class="${tone(d.global_percent)}">${pct(d.global_percent)} · ${rating(d.global_percent)}</span></p><p><b>Interpretación:</b> ${interp(d.global_percent)}</p>`;
+ document.getElementById("weightedRange").innerHTML=`<p><b>Valor ponderado:</b> ${d.weighted_mean.toFixed(2)} / 10</p><p><b>Calificación:</b> <span class="${tone(d.weighted_percent)}">${pct(d.weighted_percent)} · ${rating(d.weighted_percent)}</span></p><p><b>Interpretación:</b> ${interp(d.weighted_percent)}</p>`;
+}
+render();calcular();
+</script>
+</body></html>
