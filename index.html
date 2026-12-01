@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b84f80">
+<title>Matriz de Leopold | Luz Pilar Ari Valencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#493541;--muted:#826b78;--wine:#873e61;--pink:#c05283;--pink2:#e18caf;--pale:#fff5f9;--line:#f0d5e1;--soft:#fde8f1;--white:#fff;--green:#16805e;--red:#b33b62;--shadow:0 10px 28px #9d426b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 8% 0%,#ffe5ef 0,transparent 28%),var(--pale);color:var(--ink);font:15px/1.55 'Nunito',sans-serif}
+header{background:linear-gradient(125deg,#793653,#b84f80 58%,#e69abb);color:white;padding:34px max(20px,calc((100% - 1240px)/2));position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:310px;height:310px;border:38px solid #ffffff20;border-radius:50%;right:7%;top:-190px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#ffe8f1}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.12;margin:7px 0;font-weight:900}header p{margin:5px 0;color:#fff0f6;font-weight:700}
+.author{display:inline-flex;margin-top:14px;padding:7px 13px;border:1px solid #ffffff65;background:#ffffff18;border-radius:99px;font-size:13px;font-weight:800}
+nav{position:sticky;top:0;z-index:10;background:#fffafcE8;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px max(14px,calc((100% - 1240px)/2));display:flex;gap:7px;flex-wrap:wrap}
+nav a{color:var(--wine);text-decoration:none;font-size:13px;font-weight:900;padding:7px 12px;border-radius:20px;background:#fff0f6}nav a:hover{background:#f7d4e3}
+main{max-width:1240px;margin:24px auto;padding:0 18px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:var(--shadow)}
+h2{font-size:19px;color:var(--wine);margin:0 0 13px;font-weight:900}h3{font-size:16px;color:var(--wine);margin:0 0 9px;font-weight:900}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+button,.file-label{border:0;border-radius:24px;padding:10px 17px;background:linear-gradient(120deg,#b84f80,#e18caf);color:white;font:900 13px 'Nunito';cursor:pointer;box-shadow:0 4px 12px #c0528330;transition:.15s}
+button:hover,.file-label:hover{transform:translateY(-2px);filter:saturate(1.08)}button.secondary{background:#fff0f6;color:#98456c;box-shadow:none;border:1px solid #f1cbdc}
+button.danger{background:#fff0f3;color:#a33e61;border:1px solid #f2c6d4;box-shadow:none}
+.small{color:var(--muted);font-size:12px}.hint{background:#fff8e7;border-left:4px solid #e4a72b;padding:12px 14px;border-radius:8px;margin:12px 0}
+.table-wrap{overflow:auto;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px;text-align:center}th{background:#fbe5ef;color:var(--wine);position:sticky;top:0;z-index:1}
+td.factor{text-align:left;font-weight:900;min-width:160px}td.group{text-align:left;color:#8b5270;font-weight:900;min-width:125px;background:#fffafd}
+.cell{display:flex;justify-content:center;align-items:center;gap:5px;min-width:142px}.cell span{color:#ad91a0;font-size:11px}
+input[type=number]{width:57px;padding:7px;border:1px solid #e8bfd0;border-radius:9px;text-align:center;background:#fffafd;color:#63394e;font:800 13px 'Nunito';outline:none}
+input[type=number]:focus{border-color:#c05283;box-shadow:0 0 0 3px #f8d9e6}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kpi{background:linear-gradient(145deg,#fff8fb,#fdeaf2);border:1px solid var(--line);border-radius:14px;padding:15px}
+.kpi .label{font-size:12px;color:#806575;font-weight:800}.kpi .value{font-size:27px;font-weight:900;color:var(--wine);margin:3px 0}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.result{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fffafd}
+.big{font-size:23px;font-weight:900;color:var(--pink)}.negative{color:var(--red)!important}.positive{color:var(--green)!important}
+.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#fce4ee;color:#934469;font-size:12px;font-weight:900}
+.progress{height:9px;border-radius:20px;background:#f8e5ed;overflow:hidden;margin:10px 0}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#bd4f80,#ed9fbd);border-radius:20px;width:0;transition:width .25s}
+footer{text-align:center;padding:12px 18px 32px;color:#8c7482;font-size:12px}
+#toast{position:fixed;right:18px;bottom:18px;background:#743451;color:white;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:20}#toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:600px){header{padding-top:25px;padding-bottom:25px}.card{padding:14px}nav{gap:5px}nav a{font-size:12px;padding:6px 9px}}
+@media print{nav,.actions,button,.file-label{display:none!important}body{background:white}.card{box-shadow:none;break-inside:avoid}header{background:#b84f80!important;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Ingeniería ambiental · Evaluación de impactos</div>
+  <h1>🌸 Matriz de Leopold</h1>
+  <p>Herramienta interactiva para identificar, valorar e interpretar impactos ambientales.</p>
+  <div class="author">Desarrollado por: LUZ PILAR ARI VALENCIA</div>
+</header>
+<nav>
+  <a href="#inicio">Inicio</a><a href="#matriz">Matriz editable</a><a href="#global">Resultados globales</a><a href="#componentes">Componentes</a><a href="#rangos">Rangos</a>
+</nav>
+<main>
+<section class="card" id="inicio">
+ <div class="topline"><h2>🌷 Datos del proyecto</h2><span class="pill">Modelo académico</span></div>
+ <p><b>Proyecto:</b> Transformación del subsuelo.</p>
+ <p><b>Acciones evaluadas:</b> instalación de conducciones de agua, movimiento de tierras y consumo de agua.</p>
+ <p><b>Factores ambientales:</b> aire, tierra, agua, biótico y socioeconómico.</p>
+ <div class="hint"><b>Instrucciones:</b> edita los valores M (magnitud) e I (importancia) en la matriz. Los cálculos, indicadores y gráficos se actualizan automáticamente. Deja ambos campos vacíos cuando no exista interacción.</div>
+ <div class="actions">
+  <button id="recalc">↻ Recalcular matriz</button>
+  <button class="secondary" id="reset">Restaurar datos iniciales</button>
+  <button class="secondary" id="print">Imprimir / Guardar PDF</button>
+  <button class="secondary" id="export">Exportar resultados CSV</button>
+ </div>
+ <p class="small">Escala de entrada: magnitud de −10 a +10; importancia de 1 a 10. Magnitud positiva = efecto beneficioso; magnitud negativa = efecto adverso.</p>
+</section>
+
+<section class="card" id="matriz">
+ <div class="topline"><h2>📝 Matriz de identificación y valoración</h2><span class="small" id="countLabel">13 factores ambientales</span></div>
+ <div class="table-wrap"><table id="matrix">
+ <thead><tr><th>Componente</th><th>Factor ambiental</th><th>Instalación de conducciones de agua<br><small>M / I</small></th><th>Movimiento de tierras<br><small>M / I</small></th><th>Consumo de agua<br><small>M / I</small></th><th>Σ M</th><th>Σ I</th><th>Σ (M × I)</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="card" id="global">
+ <h2>📊 Resultados globales</h2><div class="kpis" id="globalKpis"></div>
+ <div class="result-grid" id="globalResults" style="margin-top:14px"></div>
+</section>
+
+<section class="card" id="componentes">
+ <h2>🌿 Resultados por componente ambiental</h2>
+ <div class="table-wrap"><table id="groups"><thead><tr><th>Componente</th><th>Σ Magnitud</th><th>Σ Importancia</th><th>Σ (M × I)</th><th>Magnitud ponderada</th><th>Calificación</th><th>Interpretación</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="card" id="rangos">
+ <h2>🎀 Rango global y rango ponderado</h2>
+ <div class="result-grid">
+  <div class="result"><h3>Rango global</h3><p>Porcentaje = [Σ(M × I) / (10 × ΣI)] × 100.</p><div id="globalRange"></div><div class="progress"><span id="globalBar"></span></div></div>
+  <div class="result"><h3>Rango ponderado</h3><p>Magnitud ponderada = Σ(M × I) / ΣI.</p><div id="weightedRange"></div><div class="progress"><span id="weightedBar"></span></div></div>
+ </div>
+ <div class="hint"><b>Escala operativa de interpretación:</b> 0–20% muy bajo · &gt;20–40% bajo · &gt;40–60% moderado · &gt;60–80% alto · &gt;80–100% muy alto. El signo indica si el impacto neto es adverso (−) o beneficioso (+). Esta escala se utiliza como criterio didáctico de la interfaz y no como escala legal universal.</div>
+</section>
+
+<section class="card">
+ <h2>🧮 Fórmulas y criterios</h2>
+ <ul>
+  <li><b>Magnitud (M):</b> intensidad y dirección del cambio ambiental, entre −10 y +10.</li>
+  <li><b>Importancia (I):</b> relevancia del factor afectado, entre 1 y 10.</li>
+  <li><b>Impacto ponderado:</b> M × I.</li>
+  <li><b>Rango global:</b> Σ(M × I) / (10 × ΣI) × 100.</li>
+  <li><b>Rango ponderado:</b> Σ(M × I) / ΣI.</li>
+ </ul>
+ <p class="small">Los resultados se calculan desde los valores individuales ingresados. Verifica los datos de la fotografía original antes de presentar el trabajo, especialmente aquellos que no se distingan con claridad.</p>
+</section>
+</main>
+<footer>© 2026 · Matriz de Leopold · Autora: <b>LUZ PILAR ARI VALENCIA</b></footer>
+<div id="toast"></div>
+<script>
+"use strict";
+const initial = [
+["Aire","Nivel de ruidos",[[4,6],[-2,4],null]],
+["Aire","Nivel de polvo",[[2,5],[-2,5],[-3,4]]],
+["Tierra","Permeabilidad",[null,[-5,7],null]],
+["Tierra","Erosión",[null,[-6,6],null]],
+["Agua","Recursos hídricos",[null,null,[-3,4]]],
+["Biótico","Insectos",[null,[3,2],[4,1]]],
+["Biótico","Animales terrestres",[null,null,null]],
+["Biótico","Aves",[null,[-2,5],[4,2]]],
+["Socioeconómico","Salud",[null,[8,5],[6,6]]],
+["Socioeconómico","Seguridad",[null,[-6,7],null]],
+["Socioeconómico","Nivel de vida",[null,[2,8],[2,7]]],
+["Socioeconómico","Servicios",[[1,4],null,[-2,5]]],
+["Socioeconómico","Recreación",[null,[2,3],[-6,7]]]
+];
+let data = structuredClone(initial);
+const $ = s => document.querySelector(s);
+const fmt = n => Number(n.toFixed(2));
+const signedClass = n => n < 0 ? "negative" : n > 0 ? "positive" : "";
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2100)}
+function level(p){const a=Math.abs(p);if(a===0)return "Neto equilibrado";if(a<=20)return "Muy bajo";if(a<=40)return "Bajo";if(a<=60)return "Moderado";if(a<=80)return "Alto";return "Muy alto"}
+function interpretation(p){if(Math.abs(p)<.00001)return "Impacto neto equilibrado";return `Impacto ${p<0?"adverso":"beneficioso"} de intensidad ${level(p).toLowerCase()}`}
+function renderMatrix(){
+ const body=$("#matrix tbody");body.innerHTML="";
+ data.forEach((row,i)=>{
+  const tr=document.createElement("tr");
+  if(i===0 || data[i-1][0]!==row[0]){
+   const td=document.createElement("td");td.className="group";td.rowSpan=data.filter(x=>x[0]===row[0]).length;td.textContent=row[0];tr.appendChild(td);
+  }
+  const factor=document.createElement("td");factor.className="factor";factor.textContent=row[1];tr.appendChild(factor);
+  row[2].forEach((pair,j)=>{
+   const td=document.createElement("td");
+   td.innerHTML=`<div class="cell"><input type="number" min="-10" max="10" step="1" placeholder="M" aria-label="Magnitud ${row[1]} acción ${j+1}" data-r="${i}" data-c="${j}" data-k="0"><span>/</span><input type="number" min="1" max="10" step="1" placeholder="I" aria-label="Importancia ${row[1]} acción ${j+1}" data-r="${i}" data-c="${j}" data-k="1"></div>`;
+   tr.appendChild(td);
+  });
+  for(let k=0;k<3;k++){const td=document.createElement("td");td.id=`r${i}_${k}`;td.textContent="—";tr.appendChild(td)}
+  body.appendChild(tr);
+ });
+ document.querySelectorAll("#matrix input").forEach(input=>{
+  const [r,c]=[+input.dataset.r,+input.dataset.c];const pair=data[r][2][c];const k=+input.dataset.k;
+  input.value=pair ? pair[k] : "";
+  input.addEventListener("input",()=>{
+   const inputs=[...document.querySelectorAll(`#matrix input[data-r="${r}"][data-c="${c}"]`)];
+   const vals=inputs.map(x=>x.value.trim());
+   if(vals.every(v=>v==="")) data[r][2][c]=null;
+   else {
+    const m=vals[0]===""?0:Number(vals[0]), imp=vals[1]===""?1:Number(vals[1]);
+    data[r][2][c]=[m,imp];
+   }
+   calculate();
+  });
+ });
+}
+function calculate(){
+ let totalM=0,totalI=0,totalMI=0,interactions=0;
+ const groups={};
+ data.forEach((row,i)=>{
+  let sm=0,si=0,smi=0;
+  row[2].forEach(pair=>{
+   if(!pair)return;
+   const [m,imp]=pair;
+   if(!Number.isFinite(m)||m < -10||m>10||!Number.isFinite(imp)||imp<1||imp>10)return;
+   sm+=m;si+=imp;smi+=m*imp;interactions++;
+  });
+  totalM+=sm;totalI+=si;totalMI+=smi;
+  ["Aire","Tierra","Agua","Biótico","Socioeconómico"].forEach(name=>{if(row[0]===name){groups[name]??={m:0,i:0,mi:0};groups[name].m+=sm;groups[name].i+=si;groups[name].mi+=smi}});
+  const cells=[sm,si,smi];cells.forEach((v,k)=>{const el=$(`#r${i}_${k}`);el.textContent=fmt(v);el.className=signedClass(v)});
+ });
+ const globalPercent=totalI?totalMI/(10*totalI)*100:0;
+ const weighted=totalI?totalMI/totalI:0;
+ const weightedPercent=weighted/10*100;
+ $("#globalKpis").innerHTML=[
+  ["Interacciones valoradas",interactions],["Importancia total (Σ I)",fmt(totalI)],["Impacto ponderado (Σ MI)",fmt(totalMI)],["Rango global",`${fmt(globalPercent)}%`]
+ ].map(([label,value])=>`<div class="kpi"><div class="label">${label}</div><div class="value ${signedClass(value)}">${value}</div></div>`).join("");
+ $("#globalResults").innerHTML=`
+  <div class="result"><h3>Calificación global</h3><div class="big ${signedClass(globalPercent)}">${level(globalPercent)}</div><p>${interpretation(globalPercent)}.</p></div>
+  <div class="result"><h3>Resultado ponderado</h3><div class="big ${signedClass(weighted)}">${fmt(weighted)} / 10</div><p>${interpretation(weightedPercent)} (${fmt(Math.abs(weightedPercent))}% de intensidad).</p></div>`;
+ $("#groups tbody").innerHTML=Object.entries(groups).map(([name,g])=>{
+  const mean=g.i?g.mi/g.i:0,percent=mean/10*100;
+  return `<tr><td class="factor">${name}</td><td>${fmt(g.m)}</td><td>${fmt(g.i)}</td><td class="${signedClass(g.mi)}">${fmt(g.mi)}</td><td>${fmt(mean)}</td><td><span class="pill">${level(percent)}</span></td><td>${interpretation(percent)}</td></tr>`;
+ }).join("");
+ $("#globalRange").innerHTML=`<p><b>Valor de importancia:</b> ${fmt(totalI)}</p><p><b>Calificación:</b> <strong class="${signedClass(globalPercent)}">${fmt(globalPercent)}% · ${level(globalPercent)}</strong></p><p>${interpretation(globalPercent)}.</p>`;
+ $("#weightedRange").innerHTML=`<p><b>Valor ponderado:</b> ${fmt(weighted)} / 10</p><p><b>Calificación:</b> <strong class="${signedClass(weighted)}">${fmt(weightedPercent)}% · ${level(weightedPercent)}</strong></p><p>${interpretation(weightedPercent)}.</p>`;
+ $("#globalBar").style.width=Math.min(100,Math.abs(globalPercent))+"%";
+ $("#weightedBar").style.width=Math.min(100,Math.abs(weightedPercent))+"%";
+ window.lastResults={totalM:fmt(totalM),totalI:fmt(totalI),totalMI:fmt(totalMI),globalPercent:fmt(globalPercent),weighted:fmt(weighted),interactions};
+}
+function restore(){data=structuredClone(initial);renderMatrix();calculate();toast("Datos iniciales restaurados");}
+function exportCSV(){
+ const lines=[["Componente","Factor","Acción","Magnitud","Importancia","Impacto MxI"]];
+ const actions=["Instalación de conducciones de agua","Movimiento de tierras","Consumo de agua"];
+ data.forEach(row=>row[2].forEach((pair,j)=>{if(pair)lines.push([row[0],row[1],actions[j],pair[0],pair[1],pair[0]*pair[1]])}));
+ lines.push([]);lines.push(["RESUMEN","Magnitud total",window.lastResults.totalM,"Importancia total",window.lastResults.totalI,"Impacto ponderado",window.lastResults.totalMI]);
+ const csv="\uFEFF"+lines.map(r=>r.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(";")).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="resultados_matriz_leopold_luz_pilar.csv";a.click();URL.revokeObjectURL(url);toast("Archivo CSV exportado");
+}
+$("#recalc").addEventListener("click",()=>{calculate();toast("Matriz recalculada")});
+$("#reset").addEventListener("click",restore);
+$("#print").addEventListener("click",()=>window.print());
+$("#export").addEventListener("click",exportCSV);
+renderMatrix();calculate();
+</script>
+</body>
+</html>
